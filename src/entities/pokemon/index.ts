@@ -3,5 +3,5 @@ export { usePokemonStore } from "./model/store";
 export type {
   PokemonListItemData,
   GetPokemonListRes,
-  PokemonListEntryData,
+  PokemonListData,
 } from "./model/types";

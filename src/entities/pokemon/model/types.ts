@@ -16,7 +16,7 @@ export interface GetPokemonListRes {
   results: PokemonListItemData[];
 }
 
-export interface PokemonListEntryData extends PokemonListItemData {
+export interface PokemonListData extends PokemonListItemData {
   /** Numeric Pokémon ID extracted from the PokéAPI resource URL */
   id: number;
   /** Absolute URL to the official front sprite */

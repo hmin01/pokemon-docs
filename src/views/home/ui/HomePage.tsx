@@ -1,4 +1,4 @@
-import { getPokemonList, type PokemonListEntryData } from "@/entities/pokemon";
+import { getPokemonList, type PokemonListData } from "@/entities/pokemon";
 import { PokemonCard } from "./PokemonCard";
 
 function getPokemonId(url: string): number {
@@ -8,7 +8,7 @@ function getPokemonId(url: string): number {
 export async function HomePage() {
   const data = await getPokemonList(151);
 
-  const pokemonList: PokemonListEntryData[] = data.results.map((p) => {
+  const pokemonList: PokemonListData[] = data.results.map((p) => {
     const id = getPokemonId(p.url);
     return {
       ...p,

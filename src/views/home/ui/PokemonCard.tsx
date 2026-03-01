@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { PokemonListEntryData } from "@/entities/pokemon";
+import type { PokemonListData } from "@/entities/pokemon";
 
 interface PokemonCardProps {
   /** Pokémon entry with id, name, and sprite URL */
-  pokemon: PokemonListEntryData;
+  pokemon: PokemonListData;
 }
 
 export function PokemonCard({ pokemon }: PokemonCardProps) {
