@@ -1,0 +1,26 @@
+import Image from "next/image";
+import type { PokemonListEntry } from "../model/types";
+
+interface PokemonCardProps {
+  pokemon: PokemonListEntry;
+}
+
+export function PokemonCard({ pokemon }: PokemonCardProps) {
+  return (
+    <div className="flex flex-col items-center gap-1 rounded-2xl bg-white p-3 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer">
+      <Image
+        src={pokemon.spriteUrl}
+        alt={pokemon.name}
+        width={80}
+        height={80}
+        className="pixelated"
+      />
+      <span className="text-xs text-gray-400">
+        #{String(pokemon.id).padStart(3, "0")}
+      </span>
+      <span className="text-sm font-semibold capitalize text-gray-800">
+        {pokemon.name}
+      </span>
+    </div>
+  );
+}
