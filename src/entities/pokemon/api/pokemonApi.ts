@@ -1,10 +1,10 @@
 import { apiClient } from "@/shared/api";
-import type { PokemonListResponse } from "../model/types";
+import type { GetPokemonListRes } from "../model/types";
 
 export const getPokemonList = (
   limit = 151,
   offset = 0
-): Promise<PokemonListResponse> =>
+): Promise<GetPokemonListRes> =>
   apiClient
-    .get<PokemonListResponse>("/pokemon", { params: { limit, offset } })
+    .get<GetPokemonListRes>("/pokemon", { params: { limit, offset } })
     .then((r) => r.data);
