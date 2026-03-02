@@ -1,21 +1,11 @@
-import { getPokemonList, type PokemonListData } from "@/entities/pokemon";
+import { getPokemonList } from "@/entities/pokemon";
+import { getPokemonId } from "@/shared/lib";
+
 import { PokemonCard } from "./PokemonCard";
 
-function getPokemonId(url: string): number {
-  return Number(url.split("/").filter(Boolean).pop());
-}
-
 export async function HomePage() {
+  // 데이터 조회
   const data = await getPokemonList(151);
-
-  const pokemonList: PokemonListData[] = data.results.map((p) => {
-    const id = getPokemonId(p.url);
-    return {
-      ...p,
-      id,
-      spriteUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
-    };
-  });
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -26,9 +16,10 @@ export async function HomePage() {
 
       <main className="mx-auto max-w-7xl px-4 py-6">
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
-          {pokemonList.map((pokemon) => (
-            <PokemonCard key={pokemon.id} pokemon={pokemon} />
-          ))}
+          {data.results.map(({ name, url }) => {
+            const id = getPokemonId(url);
+            return <PokemonCard key={id} id={id} name={name} url={url} />;
+          })}
         </div>
       </main>
     </div>
