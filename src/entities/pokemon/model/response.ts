@@ -15,10 +15,3 @@ export interface GetPokemonListRes {
   /** Pokémon entries for the current page */
   results: PokemonListItemData[];
 }
-
-export interface PokemonListData extends PokemonListItemData {
-  /** Numeric Pokémon ID extracted from the PokéAPI resource URL */
-  id: number;
-  /** Absolute URL to the official front sprite */
-  spriteUrl: string;
-}
