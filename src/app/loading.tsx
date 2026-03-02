@@ -9,10 +9,7 @@ export default function Loading() {
       <main className="mx-auto max-w-7xl px-4 py-6">
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
           {Array.from({ length: 40 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-32 animate-pulse rounded-2xl bg-white"
-            />
+            <div key={i} className="h-32 animate-pulse rounded-2xl bg-white" />
           ))}
         </div>
       </main>

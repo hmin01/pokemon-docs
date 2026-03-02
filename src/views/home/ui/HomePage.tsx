@@ -20,9 +20,7 @@ export async function HomePage() {
   return (
     <div className="min-h-screen bg-gray-100">
       <header className="bg-red-500 px-6 py-4 shadow-md">
-        <h1 className="text-2xl font-bold tracking-tight text-white">
-          Pokédex
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-white">Pokédex</h1>
         <p className="text-sm text-red-100">Generation I — 151 Pokémon</p>
       </header>
 
