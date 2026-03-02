@@ -1,9 +1,4 @@
-export interface PokemonListItemData {
-  /** Pokémon species name */
-  name: string;
-  /** PokéAPI resource URL for this Pokémon */
-  url: string;
-}
+import type { PokemonEntryData } from "./output";
 
 export interface GetPokemonListRes {
   /** Total number of Pokémon available in the API */
@@ -13,5 +8,5 @@ export interface GetPokemonListRes {
   /** URL to the previous page, or null if on the first page */
   previous: string | null;
   /** Pokémon entries for the current page */
-  results: PokemonListItemData[];
+  results: PokemonEntryData[];
 }
